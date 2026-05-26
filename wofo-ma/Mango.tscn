@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://c714ks4qk4qt4"]
+
+[ext_resource type="PackedScene" uid="uid://551w23ljkkmp" path="res://addons/fpc/reticles/mang0.blend" id="1_fxeg0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fxeg0"]
+
+[node name="Node3D" type="Area3D"]
+collision_layer = 17
+collision_mask = 17
+
+[node name="mang0" parent="." instance=ExtResource("1_fxeg0")]
+transform = Transform3D(0.26203623, 0, 0, 0, 0.23836724, 0, 0, 0, 0.3148046, -0.0109603405, 0, -0.003312111)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="mang0"]
+transform = Transform3D(3.816266, 0, 0, 0, 4.969108, 0, 0, 0, 3.1765735, -0.46437454, 1.1955767, -0.28554785)
+light_color = Color(1, 0.92156863, 0, 1)
+light_energy = 0.409
+omni_range = 3.141
+omni_attenuation = 6.149
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13559192, 0.55014366, -0.032535017)
+shape = SubResource("SphereShape3D_fxeg0")

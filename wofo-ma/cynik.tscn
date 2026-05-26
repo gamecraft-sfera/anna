@@ -1,0 +1,55 @@
+[gd_scene load_steps=5 format=3 uid="uid://biojgwy2fkcgv"]
+
+[ext_resource type="Texture2D" uid="uid://sugipijo1b37" path="res://CYNmooree.jpg" id="1_ead36"]
+[ext_resource type="Texture2D" uid="uid://can4bcua1ixw8" path="res://addons/fpc/reticles/Venttxt.jpg" id="2_rww2e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rww2e"]
+albedo_texture = ExtResource("1_ead36")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ipru4"]
+albedo_texture = ExtResource("2_rww2e")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.99999934, -0.0011693686, 0, 0.0011693686, -0.99999934, 0, 0, 0, 1, 0.16723633, 0, 0.4995)
+material_override = SubResource("StandardMaterial3D_rww2e")
+size = Vector3(1.3344727, 1, 0.001)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04656464, 0.5288823)
+light_color = Color(1, 1, 0, 1)
+light_indirect_energy = 0.404
+spot_range = 1.0579008
+spot_angle = 17.32525
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="SpotLight3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29238153, 0, 0)
+light_color = Color(1, 1, 0, 1)
+light_indirect_energy = 0.404
+spot_range = 1.0579008
+spot_angle = 17.32525
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="."]
+transform = Transform3D(-0.9999081, 0, 0.013560747, 0, 1, 0, -0.013560747, 0, -0.9999081, 0.30084616, 0.04656464, 0.0066637993)
+light_color = Color(1, 1, 0, 1)
+light_indirect_energy = 0.404
+spot_range = 0.59924555
+spot_angle = 17.32525
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="SpotLight3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29238153, 0, 0)
+light_color = Color(1, 1, 0, 1)
+light_indirect_energy = 0.404
+spot_range = 0.5300529
+spot_angle = 17.32525
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16381836, -0.016723692, 0.59270626)
+material_override = SubResource("StandardMaterial3D_ipru4")
+size = Vector3(1.4711914, 1.1079102, 0.1171875)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.3353036, -0.9421102, 0, 0.9421102, 0.3353036, 0.1661877, 0.4224005, 0.24668294)
+material_override = SubResource("StandardMaterial3D_ipru4")
+size = Vector3(1.4711914, 1.1079102, 0.029785156)

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bd6bp6ihwo1ci"]
+
+[ext_resource type="PackedScene" uid="uid://c0pq2jd0xqpqv" path="res://addons/fpc/reticles/blehVec.blend" id="1_1lwxk"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="blehVec" parent="." instance=ExtResource("1_1lwxk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5081297, 0, -0.94696695)

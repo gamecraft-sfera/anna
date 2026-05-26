@@ -1,0 +1,107 @@
+[gd_scene load_steps=12 format=3 uid="uid://bc35xt1n1kwxs"]
+
+[ext_resource type="Texture2D" uid="uid://c0c38xmnpjqya" path="res://addons/fpc/reticles/FLESHHHHHH.jpg" id="1_eeeao"]
+[ext_resource type="Texture2D" uid="uid://cc6yds1rl03bq" path="res://addons/fpc/reticles/Popidopido.jpg" id="2_exvhg"]
+[ext_resource type="Texture2D" uid="uid://c71wyf13wcrso" path="res://addons/fpc/reticles/DepSign.jpg" id="3_exvhg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_exvhg"]
+albedo_texture = ExtResource("1_eeeao")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aunco"]
+albedo_texture = ExtResource("1_eeeao")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j85il"]
+albedo_texture = ExtResource("1_eeeao")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4vmdq"]
+albedo_texture = ExtResource("1_eeeao")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7nmf3"]
+albedo_texture = ExtResource("1_eeeao")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hra4c"]
+albedo_color = Color(0.9999983, 0.759715, 0.5247899, 1)
+albedo_texture = ExtResource("2_exvhg")
+metallic = 0.45
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_eeeao"]
+radius = 0.98779297
+height = 2.0405273
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vv675"]
+albedo_texture = ExtResource("3_exvhg")
+metallic = 1.0
+metallic_specular = 0.73
+roughness = 0.24
+
+[node name="Node3D" type="Area3D" groups=["deposit"]]
+collision_layer = 17
+collision_mask = 17
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="."]
+transform = Transform3D(1.0106248, 0, 0, 0, 0.17806043, 0, 0, 0, 1.112775, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_exvhg")
+use_collision = true
+sides = 10
+ring_sides = 8
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.67187667, 0, 0, 0, 1, 0, 0, -0.45590213)
+material_override = SubResource("StandardMaterial3D_aunco")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGSphere3D"]
+transform = Transform3D(0.3368028, 0, 0, 0, 0.47981268, 0, 0, 0, 0.38675904, 0.2085414, 0.39235777, -0.010286748)
+material_override = SubResource("StandardMaterial3D_aunco")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="."]
+transform = Transform3D(0.77630883, 0, 0, 0, 0.67187667, 0, 0, 0, 0.73840165, -0.41059086, 0, -0.09702057)
+material_override = SubResource("StandardMaterial3D_j85il")
+
+[node name="CSGTorus3D2" type="CSGTorus3D" parent="."]
+transform = Transform3D(0.62472105, 0.28138247, 0.17130524, -0.28697002, 0.2801721, 0.54543954, 0.15326826, -0.6223374, 0.3230068, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_4vmdq")
+
+[node name="CSGSphere3D3" type="CSGSphere3D" parent="."]
+transform = Transform3D(1.3593056, -0.21490137, 0, 0.4588835, 0.6365812, 0, 0, 0, 0.7384016, -0.15838608, -0.1635673, 0.47000086)
+material_override = SubResource("StandardMaterial3D_7nmf3")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.3589651, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_hra4c")
+radius = 0.25341797
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35938662, 0.29272777, -0.056449056)
+light_color = Color(0.96151835, 4.4520943e-06, 9.62615e-07, 1)
+light_energy = 2.193
+light_indirect_energy = 2.988
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33112448, 0.24485296, 0.2385953)
+light_color = Color(0.9607843, 0.76862746, 0, 1)
+light_energy = 0.504
+light_indirect_energy = 2.988
+
+[node name="CSGSphere3D4" type="CSGSphere3D" parent="."]
+transform = Transform3D(0.9813799, 0, -0.11158659, 0, 0.67187667, 0, 0.19207665, 0, 0.57013094, 0, 0.1419932, -0.5794363)
+material_override = SubResource("StandardMaterial3D_aunco")
+radius = 0.37581357
+
+[node name="CSGSphere3D5" type="CSGSphere3D" parent="."]
+transform = Transform3D(0.3368028, 0, 0, 0, 0.47981268, 0, 0, 0, 0.38675904, -0.53920734, 0.13524681, -0.1805055)
+material_override = SubResource("StandardMaterial3D_aunco")
+
+[node name="CSGSphere3D6" type="CSGSphere3D" parent="."]
+transform = Transform3D(0.3368028, 0, 0, 0, 0.47981268, 0, 0, 0, 0.38675904, 0.40560538, -0.043771148, -0.69737667)
+material_override = SubResource("StandardMaterial3D_aunco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01928711, -0.30801797)
+shape = SubResource("CapsuleShape3D_eeeao")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.95163697, 0.10845748, -0.28744435, -0.027847948, 0.90131164, 0.43227544, 0.30596042, 0.419374, -0.8547011, -0.30734882, 0.14720306, -0.8243822)
+material_override = SubResource("StandardMaterial3D_vv675")
+transparency = 0.38
+gi_lightmap_texel_scale = 4.484
+size = Vector3(0.57580566, 0.1986084, 0.015625)

@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://dawnsnogpho04"]
+
+[ext_resource type="PackedScene" uid="uid://n8xtg4sydrqb" path="res://addons/fpc/retez.blend" id="1_ajqmt"]
+[ext_resource type="Texture2D" uid="uid://dcywplh6ppgdo" path="res://addons/fpc/RuSt.png" id="2_bpy5a"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m772t"]
+albedo_color = Color(0.48109102, 0.4338959, 0.34028745, 1)
+albedo_texture = ExtResource("2_bpy5a")
+
+[node name="retez" instance=ExtResource("1_ajqmt")]
+
+[node name="Torus_001" parent="." index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_m772t")

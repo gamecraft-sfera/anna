@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://cg80el5wehuya"]
+
+[ext_resource type="PackedScene" uid="uid://21f8ih5xkf3k" path="res://addons/fpc/reticles/0tIS0ptional.blend" id="1_vhotd"]
+[ext_resource type="Texture2D" uid="uid://30260ld2e57" path="res://addons/fpc/reticles/0tIS0pti0nal.jpg" id="2_1aw4n"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vhotd"]
+albedo_texture = ExtResource("2_1aw4n")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1aw4n"]
+albedo_texture = ExtResource("2_1aw4n")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_036bp"]
+albedo_texture = ExtResource("2_1aw4n")
+
+[node name="0tIS0ptional" instance=ExtResource("1_vhotd")]
+
+[node name="Válec_001" parent="." index="0"]
+gi_lightmap_texel_scale = 0.01
+
+[node name="Válec_002" parent="." index="1"]
+gi_lightmap_texel_scale = 0.01
+
+[node name="Prázdný_001" parent="." index="2"]
+transform = Transform3D(1.2294128, -0.013260065, -0.0036170355, 7.6546684e-07, 0.3236207, -1.1861341, 0.013744535, 1.1860602, 0.32360047, 0.08583853, 1.6543068, -0.48796368)
+visible = false
+material_override = SubResource("StandardMaterial3D_vhotd")
+material_overlay = SubResource("StandardMaterial3D_1aw4n")
+gi_lightmap_texel_scale = 0.01
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." index="3"]
+transform = Transform3D(0.9999434, -0.010555322, -7.194205e-06, 0.010468935, 0.95808977, 0.0016589774, -0.0018323176, -0.28627285, 0.005552485, 0.121773064, 1.7257606, -0.41768694)
+material_override = SubResource("StandardMaterial3D_036bp")
+size = Vector3(4.302185, 6.095642, 1)

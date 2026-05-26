@@ -1,0 +1,568 @@
+[gd_scene load_steps=24 format=3 uid="uid://hmvfug3b8dj1"]
+
+[ext_resource type="PackedScene" uid="uid://cc1m2a1obsyn4" path="res://addons/fpc/character.tscn" id="1_a202f"]
+[ext_resource type="Texture2D" uid="uid://pwam2em12gcf" path="res://addons/fpc/reticles/podlagzka.jpg" id="1_cdqbm"]
+[ext_resource type="Texture2D" uid="uid://b4csqj2u72ulq" path="res://addons/fpc/zEd2.png" id="3_r3fl7"]
+[ext_resource type="Texture2D" uid="uid://c44kjdhhbgiav" path="res://addons/fpc/reticles/podlaga.jpg" id="4_cdqbm"]
+[ext_resource type="PackedScene" uid="uid://dawnsnogpho04" path="res://retez.tscn" id="5_jka67"]
+[ext_resource type="PackedScene" uid="uid://c714ks4qk4qt4" path="res://Mango.tscn" id="7_wc5p8"]
+[ext_resource type="PackedScene" uid="uid://dktejgx6f2cwe" path="res://BlehVecNam.tscn" id="9_4arys"]
+[ext_resource type="PackedScene" uid="uid://bc35xt1n1kwxs" path="res://Deposit.tscn" id="9_6iypd"]
+[ext_resource type="Script" uid="uid://dlgfkr6o1hw2k" path="res://deposit.gd" id="9_imku0"]
+[ext_resource type="PackedScene" uid="uid://dhnkwu4lspwq5" path="res://Untitledtube.blend" id="10_6iypd"]
+[ext_resource type="PackedScene" uid="uid://biojgwy2fkcgv" path="res://cynik.tscn" id="11_tereu"]
+[ext_resource type="PackedScene" uid="uid://l2j6ec72bm1m" path="res://kamensutr.tscn" id="12_cdqbm"]
+[ext_resource type="PackedScene" uid="uid://c521vljg5qa4t" path="res://tentacles.tscn" id="13_imku0"]
+[ext_resource type="PackedScene" uid="uid://c34o7ew4y67qp" path="res://otis0ptional.tscn" id="14_wlxy5"]
+[ext_resource type="PackedScene" uid="uid://g4s1jga42ddx" path="res://LabSp4ce.tscn" id="15_3v7ru"]
+[ext_resource type="PackedScene" uid="uid://d241u0ve3k84h" path="res://HRNECtxt.tscn" id="16_tcnuu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_i5arm"]
+sky_top_color = Color(0.74965805, 0.22795677, 0.38027093, 1)
+sky_horizon_color = Color(0.900094, 0.59884036, 0.06847766, 1)
+sky_curve = 0.02942203
+sky_cover_modulate = Color(0, 0, 0, 1)
+ground_bottom_color = Color(0.10902894, 0.088692866, 0.0658072, 1)
+ground_horizon_color = Color(0.66315293, 0.36228484, 0.22386837, 1)
+energy_multiplier = 0.2
+
+[sub_resource type="Sky" id="Sky_wc5p8"]
+sky_material = SubResource("ProceduralSkyMaterial_i5arm")
+
+[sub_resource type="Environment" id="Environment_jsk3o"]
+background_mode = 2
+background_energy_multiplier = 0.71
+sky = SubResource("Sky_wc5p8")
+tonemap_mode = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.335488, 0.20048234, 0.109656565, 1)
+fog_light_energy = 0.08
+fog_sun_scatter = 0.07
+fog_density = 1.0
+fog_aerial_perspective = 0.064
+fog_sky_affect = 0.032
+fog_height = -443.52
+fog_height_density = 2.242
+fog_depth_curve = 0.5547846
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_noarx"]
+albedo_color = Color(0.7958785, 0.5699475, 0.39403993, 1)
+albedo_texture = ExtResource("1_cdqbm")
+albedo_texture_force_srgb = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jsnrv"]
+albedo_color = Color(0.9482178, 0.8043065, 0.62690634, 1)
+albedo_texture = ExtResource("4_cdqbm")
+albedo_texture_force_srgb = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5arm"]
+albedo_texture = ExtResource("3_r3fl7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jka67"]
+albedo_texture = ExtResource("3_r3fl7")
+
+[node name="Node3D" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0019985437, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_jsk3o")
+
+[node name="svetilko" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.24247329, -0.95105004, -0.19160019, 0.19462158, -0.145795, 0.9699826, -0.95043635, -0.2724844, 0.14974347, -13.5955925, 32.133293, -78.61559)
+light_color = Color(0.87044966, 0.6162707, 0.6053037, 1)
+light_energy = 0.66
+light_volumetric_fog_energy = 1.99
+shadow_enabled = true
+
+[node name="Podlaha3D" type="CSGBox3D" parent="."]
+transform = Transform3D(254.25346, 0, 0, 0, 0.48286614, 0, 0, 0, 110.50264, 5.8579226, -0.07954311, -82.07543)
+material_override = SubResource("StandardMaterial3D_noarx")
+use_collision = true
+collision_layer = 5
+size = Vector3(0.23376465, 1, 0.703125)
+
+[node name="Character" parent="." instance=ExtResource("1_a202f")]
+transform = Transform3D(-0.9999281, 0, -0.011990188, 0, 1, 0, 0.011990188, 0, -0.9999281, -5.553673, 0.36068213, -100.97112)
+sprint_speed = 7.0
+crouch_speed = 2.0
+jump_velocity = 3.5
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1230426, 3.917295, -86.325424)
+light_color = Color(0.80784315, 0.3137255, 0.20784314, 1)
+light_energy = 0.834
+
+[node name="retez" parent="." instance=ExtResource("5_jka67")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.770729, 6.434675, -76.1082)
+
+[node name="strecha1" type="CSGBox3D" parent="."]
+transform = Transform3D(-129.79164, 0, -0.19311988, 0, 1.2140838, 0, 4.3396473, 0, -5.7758923, 6.9613533, 7.7141128, -80.36517)
+visible = false
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.11801749, 1, 3.8812711)
+
+[node name="strecha5" type="CSGBox3D" parent="strecha1"]
+transform = Transform3D(1, 0, -1.1641532e-10, 0, 0.99999994, 0, -5.9604645e-08, 0, 1, 0.09459824, 0, 1.4903269)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.024073794, 1, 8.77319)
+
+[node name="strecga4" type="CSGBox3D" parent="strecha1"]
+transform = Transform3D(0.999795, 0, 0.0009009028, 0, 0.9999998, 0, -0.45491844, 0, 0.99979514, 0.06244571, 0, 3.622882)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.04390185, 1, 4.465208)
+
+[node name="strecha3" type="CSGBox3D" parent="strecha1"]
+transform = Transform3D(0.9999534, 9.034353e-05, -6.961636e-08, -1.0336616, 0.9999531, -0.0015380083, -3.516674e-05, 6.787852e-05, 0.99999994, 0.098522715, -0.0439744, 6.2862444)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.09854774, 1, 0.8895869)
+
+[node name="strecha2" type="CSGBox3D" parent="strecha1"]
+transform = Transform3D(1, 0, -1.1641532e-10, 0, 0.99999994, 0, -5.9604645e-08, 0, 1, 0.07053237, 0, -0.27762508)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.024998521, 1, 3.3260188)
+
+[node name="strecha6" type="CSGBox3D" parent="strecha1"]
+transform = Transform3D(1, 0, -1.1641532e-10, 0, 0.99999994, 0, -5.9604645e-08, 0, 1, -0.03078907, 0, -2.4019985)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.22788695, 1, 0.9022474)
+
+[node name="strecha7" type="CSGBox3D" parent="strecha1"]
+transform = Transform3D(1, 0, -1.1641532e-10, 0, 0.99999994, 0, -5.9604645e-08, 0, 1, -0.07234428, 0, -0.036008835)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.027050596, 1, 3.9807968)
+
+[node name="strecha8" type="CSGBox3D" parent="strecha1"]
+transform = Transform3D(0.9999534, 9.034353e-05, -6.961636e-08, -1.0336616, 0.9999531, -0.0015380083, -3.516674e-05, 6.787852e-05, 0.99999994, -0.021524742, 0.08484936, 3.2112741)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.124230936, 1, 2.5636091)
+
+[node name="strecha9" type="CSGBox3D" parent="strecha1"]
+transform = Transform3D(1, 0, -1.1641532e-10, 0, 0.99999994, 0, -5.9604645e-08, 0, 1, 0.1661385, 0, 1.261981)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.03315506, 1, 9.278685)
+
+[node name="strecha10" type="CSGBox3D" parent="strecha1/strecha9"]
+transform = Transform3D(1, 0, -1.1641532e-10, 0, 0.99999994, 0, -5.9604645e-08, 0, 1, -0.09924582, 0, -4.3881702)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.16441038, 1, 0.62272966)
+
+[node name="strecha11" type="CSGBox3D" parent="strecha1/strecha9/strecha10"]
+transform = Transform3D(1, 0, -1.1641532e-10, 0, 0.99999994, 0, -5.9604645e-08, 0, 1, -0.004164217, 0, -1.0274878)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.15434875, 1, 1.5128602)
+
+[node name="strecha12" type="CSGBox3D" parent="strecha1/strecha9/strecha10"]
+transform = Transform3D(1, 0, -1.1641532e-10, 0, 0.99999994, 0, -5.9604645e-08, 0, 1, -0.10465492, 0, -0.74363995)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.051886365, 1, 2.1221528)
+
+[node name="strecha13" type="CSGBox3D" parent="strecha1/strecha9/strecha10"]
+transform = Transform3D(1, 0, -1.1641532e-10, 0, 0.99999994, 0, -5.9604645e-08, 0, 1, -0.1506745, 0, -0.7248068)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.047427557, 1, 2.0119834)
+
+[node name="strecha14" type="CSGBox3D" parent="strecha1/strecha9/strecha10"]
+transform = Transform3D(0.9986395, 0, -0.0023204843, 0, 0.9999998, 0, 1.1717471, 0, 0.9986396, -0.20813571, 0, -0.7833624)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.07123606, 1, 2.0119834)
+
+[node name="strecha15" type="CSGBox3D" parent="strecha1/strecha9/strecha10"]
+transform = Transform3D(1, 0, -1.1641532e-10, 0, 0.99999994, 0, -5.9604645e-08, 0, 1, -0.20810662, 0, 3.3505592)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.108467504, 1, 1.828813)
+
+[node name="strecha16" type="CSGBox3D" parent="strecha1/strecha9/strecha10"]
+transform = Transform3D(1, 0, -1.1641532e-10, 0, 0.99999994, 0, -5.9604645e-08, 0, 1, -0.18451989, 0, 1.8395624)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.0634852, 1, 1.3390753)
+
+[node name="strecha17" type="CSGBox3D" parent="strecha1"]
+transform = Transform3D(1, 0, -1.1641532e-10, 0, 0.99999994, 0, -5.9604645e-08, 0, 1, 0.12733904, 0, 1.4903278)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+size = Vector3(0.04580231, 1, 8.77319)
+
+[node name="retez2" parent="." instance=ExtResource("5_jka67")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.603881, 5.96129, -76.355515)
+
+[node name="Mango" parent="." instance=ExtResource("7_wc5p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.692911, 0.9362074, -59.46868)
+
+[node name="zdiSimply" type="CSGBox3D" parent="."]
+transform = Transform3D(-1.6508784, 0, -0.9999284, 0, 8.164581, 0, 138.07869, 0, -0.011955135, 26.385773, 3.7804942, -70.8757)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.0885946, 1.0814209, 1)
+
+[node name="zdiCSGBox3D40" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, -0.04712349, 0.04071045, -1.7367764)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.07478836, 1, 1)
+
+[node name="zdiCSGBox3D41" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, -0.07622391, 0.04071045, 2.3663082)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.07877594, 1, 1)
+
+[node name="zdiCSGBox3D42" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, -0.08650023, 0, -6.1946507)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.07101085, 1.0814209, 1)
+
+[node name="zdiCSGBox3D43" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, -0.11977929, 0.04071045, 0.8568821)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.10795082, 1, 1)
+
+[node name="zdiCSGBox3D36" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(-0.037916817, 0, 0.0072365203, 0, 0.9999999, 0, -137.9893, 0, -0.037916996, 0.1385996, 0.03314209, 23.495882)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.18677172, 1.0151367, 1)
+
+[node name="zdiCSGBox3D37" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.9947332, 0, 0.00074225833, 0, 0.99999976, 0, -14.15372, 0, 0.9947332, 0.11303452, 0.03314209, 36.529594)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.056931578, 1.0151367, 1)
+
+[node name="zdiCSGBox3D38" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(-0.037916817, 0, 0.0072365203, 0, 0.9999999, 0, -137.9893, 0, -0.037916996, 0.10865098, 0.03314209, 23.115671)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.09167584, 1.0151367, 1)
+
+[node name="zdiCSGBox3D29" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0.08069554, 0.03314209, 4.490309)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.05884619, 1.0151367, 1)
+
+[node name="zdiCSGBox3D30" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.041649044, 0, 0.007235444, 0, 0.99999976, 0, -137.96873, 0, 0.041648872, 0.13222489, 0.03314209, 2.9421272)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.10108252, 1.0151367, 1)
+
+[node name="zdiCSGBox3D31" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.041649044, 0, 0.007235444, 0, 0.99999976, 0, -137.96873, 0, 0.041648872, 0.10642749, 0.03314209, 1.3293991)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.04047046, 1.0151367, 1)
+
+[node name="zdiCSGBox3D32" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0.09296778, 0, -4.3505936)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.0885946, 1.0814209, 1)
+
+[node name="zdiCSGBox3D33" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, 0.07902655, 0.04071045, 31.601284)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.15925789, 1, 1)
+
+[node name="zdiCSGBox3D34" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.99917775, 0, 0.0002935276, 0, 0.9999999, 0, -5.5971255, 0, 0.9991783, -0.09735769, 0.031921327, 43.67494)
+material_override = SubResource("StandardMaterial3D_jka67")
+lod_bias = 0.001
+use_collision = true
+size = Vector3(0.380476, 1.0175781, 1)
+
+[node name="zdiCSGBox3D35" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, -0.28455126, 0.04071045, 42.928024)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.029745579, 1, 0.80511475)
+
+[node name="zdiCSGBox3D26" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, -0.2846709, 0.04071045, 33.07837)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.02356577, 1, 0.5274353)
+
+[node name="zdiCSGBox3D27" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0.0947876, 0.03314209, 10.260765)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.086031124, 1.0151367, 1)
+
+[node name="zdiCSGBox3D28" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0.080007076, 0.03314209, 16.307358)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.06079205, 1.0151367, 1)
+
+[node name="zdiCSGBox3D23" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, 0.010510862, 0.04071045, 5.4387627)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.028645635, 1, 1)
+
+[node name="zdiCSGBox3D24" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.27988255, 0, -0.0071722944, 0, 0.9999996, 0, 137.9956, 0, 0.036638986, -0.17280531, 0.04071045, 20.251919)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.069834426, 1, 0.80511475)
+
+[node name="zdiCSGBox3D25" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, -0.25350285, 0.04071045, 17.907995)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.11352794, 1, 0.80511475)
+
+[node name="zdiCSGBox3D5" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, 0.009422183, 0.04071045, 19.050209)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.11240482, 1, 1)
+
+[node name="zdiCSGBox3D6" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, 0.018932283, 0.04071045, 34.424576)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.027887344, 1, 1)
+
+[node name="zdiCSGBox3D7" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.99917775, 0, 0.0002935276, 0, 0.9999999, 0, -5.5971255, 0, 0.9991783, -0.15975666, 0.032087386, 39.914703)
+material_override = SubResource("StandardMaterial3D_jka67")
+lod_bias = 0.001
+use_collision = true
+size = Vector3(0.3666649, 1.0175781, 1)
+
+[node name="zdiCSGBox3D8" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, -0.033130288, 0.04071045, 37.219376)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.02867508, 1, 1)
+
+[node name="zdiCSGBox3D9" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, -0.110819995, -0.1769714, 35.39456)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.029224396, 1.4620972, 0.94940186)
+
+[node name="zdiCSGBox3D10" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, -0.22432494, 0.04071045, 36.065056)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.024640083, 1, 1)
+
+[node name="zdiCSGBox3D11" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, -0.16557705, 0.04071045, 37.583084)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.030314684, 1, 1)
+
+[node name="zdiCSGBox3D12" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, -0.30328625, 0.04071045, 38.76662)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.021827698, 1, 1)
+
+[node name="zdiCSGBox3D13" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.9999226, 0, -8.998878e-05, 0, 0.99999976, 0, 1.7159457, 0, 0.9999228, -0.05771804, 0.04071045, 27.13007)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.14328861, 1, 1)
+
+[node name="zdiCSGBox3D14" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.9990104, 0, 0.000322067, 0, 0.99999976, 0, -6.141319, 0, 0.99901056, -0.052318573, 0.04071045, 11.675308)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.12678719, 1, 1)
+
+[node name="zdiCSGBox3D15" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.9983727, 0, 0.00041295137, 0, 0.99999976, 0, -7.8743434, 0, 0.9983728, -0.122862875, 0.04071045, 8.890324)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.27175003, 1, 1)
+
+[node name="zdiCSGBox3D16" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.05435219, 0, 0.00806758, 0, 0.99999976, 0, -40.15133, 0, 0.20824546, -0.12803596, 0.04071045, 28.62351)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.07443452, 1, 1)
+
+[node name="zdiCSGBox3D17" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662564, 6.834568e-06, -0.007236871, -0.16348267, 0.9999532, -2.922332e-05, 137.98943, 0.07893748, 0.03662514, -0.34257823, 0.034632236, 33.587296)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.0974946, 1, 0.80511475)
+
+[node name="zdiCSGBox3D18" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.99640876, 0, 0.000613151, 0, 0.99999976, 0, -11.691839, 0, 0.9964091, -0.24407446, 0.04071045, 26.4186)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.19534683, 1, 1)
+
+[node name="zdiCSGBox3D19" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.007236865, 0, 0.99999464, 0, 137.99655, 0, 0.036626287, -0.14767241, 0.04071045, 18.422642)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.10547896, 1, 0.80511475)
+
+[node name="zdiCSGBox3D20" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, 0.048855662, 0.04071045, 26.441517)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.15925789, 1, 1)
+
+[node name="zdiCSGBox3D21" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, 0.04899159, 0.04071045, 10.383322)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.03556156, 1, 1)
+
+[node name="zdiCSGBox3D22" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.03662619, 0, -0.0072368705, 0, 0.99999976, 0, 137.99588, 0, 0.03662629, 0.04764545, 0.04071045, 0.3517666)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.074269414, 1, 1)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.99917775, 0, 0.0002935276, 0, 0.9999999, 0, -5.5971255, 0, 0.9991783, -0.12709486, 0.05194086, 33.4425)
+material_override = SubResource("StandardMaterial3D_jka67")
+lod_bias = 0.001
+use_collision = true
+size = Vector3(0.31902313, 0.97753906, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="zdiSimply"]
+transform = Transform3D(0.99917775, 0, 0.0002935276, 0, 0.9999999, 0, -5.5971255, 0, 0.9991783, -0.13370436, 0.04071045, 30.52471)
+material_override = SubResource("StandardMaterial3D_i5arm")
+use_collision = true
+size = Vector3(0.3067932, 1, 1)
+
+[node name="Deposit" parent="." instance=ExtResource("9_6iypd")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 6.7559834, 0.2347418, -73.13554)
+script = ExtResource("9_imku0")
+
+[node name="Node3D" parent="." instance=ExtResource("9_4arys")]
+transform = Transform3D(1.6, 0, 0, 0, 1.4, 0, 0, 0, 1.85, -2, 0, -90)
+
+[node name="Node3D" parent="Node3D" instance=ExtResource("9_4arys")]
+transform = Transform3D(0.7546581, 0, 0, 0, 0.9354251, 0, 0, 0, 0.84613293, -0.33215344, 0.053326745, 0.17699051)
+
+[node name="Node3D2" parent="Node3D/Node3D" instance=ExtResource("9_4arys")]
+transform = Transform3D(0.625, 0, 0, 0, 0.7142858, 0, 0, 0, 0.5405406, -6.09548, 0.116256565, 19.572475)
+
+[node name="Node3D2" parent="Node3D/Node3D/Node3D2" instance=ExtResource("9_4arys")]
+transform = Transform3D(0.9706711, 0, 0.8663174, 0, 0.93542516, 0, 0.43764263, 0, -1.9214512, 0.44250584, -0.12880458, -0.043296814)
+
+[node name="Node3D3" parent="Node3D/Node3D" instance=ExtResource("9_4arys")]
+transform = Transform3D(0.625, 0, 0, 0, 0.7142858, 0, 0, 0, 0.6446827, 22.22765, 0.116256565, 20.862263)
+
+[node name="Node3D3" parent="Node3D/Node3D/Node3D3" instance=ExtResource("9_4arys")]
+transform = Transform3D(0.57762665, 0, -0.30739966, 0, 0.7693944, 0, 0.23416245, 0, 0.75828683, -0.20903397, -0.028096527, -0.31879425)
+
+[node name="Node3D4" parent="Node3D/Node3D" instance=ExtResource("9_4arys")]
+transform = Transform3D(0.625, 0, 0, 0, 1.7314225, 0, 0, 0, 0.6446827, 8.905258, 4.9437985, 9.42646)
+
+[node name="Node3D4" parent="Node3D/Node3D/Node3D4" instance=ExtResource("9_4arys")]
+transform = Transform3D(0.7368608, 0, 0.21787031, 0, 2.2674623, 0, -0.16292639, 0, 0.9853536, -0.62088966, 0.38045216, 0.17720032)
+
+[node name="Node3D5" parent="Node3D/Node3D/Node3D4/Node3D4" instance=ExtResource("9_4arys")]
+transform = Transform3D(1.2284482, -0.7156764, -0.5247754, 0.050492503, 0.2804494, 0.1356019, 0.13567661, -1.7382817, 0.6217625, -12.936914, -1.3361123, -2.8454285)
+
+[node name="Node3D6" parent="Node3D/Node3D/Node3D4/Node3D4" instance=ExtResource("9_4arys")]
+transform = Transform3D(-0.39847025, 0.22601855, 2.2233849, -0.16353054, 0.0032311229, -0.06806979, -0.04355471, -2.8040278, 0.21379125, -11.504559, -1.3675768, -3.1403809)
+
+[node name="Node3D5" parent="Node3D/Node3D/Node3D4" instance=ExtResource("9_4arys")]
+transform = Transform3D(0.9764167, 0, 0.2887007, 0, 1, 0, -0.16144891, 0, 0.9764179, -11.71673, -0.7977884, 22.313404)
+
+[node name="Node3D5" parent="Node3D/Node3D/Node3D4/Node3D5" instance=ExtResource("9_4arys")]
+transform = Transform3D(0.783485, 1.8615552, -0.06401785, -0.20620361, 0.77289975, -0.060968965, -0.03580033, 0.30780473, 0.98941475, -0.02734375, -0.20138359, 0.09247589)
+
+[node name="retez3" parent="." instance=ExtResource("5_jka67")]
+transform = Transform3D(0.8691553, 0, 0, 0, 1, 0, 0, 0, 0.26186246, 8.291321, 5.96129, -74.63089)
+
+[node name="retez4" parent="retez3" instance=ExtResource("5_jka67")]
+transform = Transform3D(0.97740483, 0, -0.063684165, 0, 1, 0, 0.70158404, 0, 0.9774048, 0.30348396, 0.5076399, 0)
+
+[node name="retez5" parent="retez3" instance=ExtResource("5_jka67")]
+transform = Transform3D(0.4568353, -0.51833844, 0.23109397, 0.6102908, 0.7120138, 1.104977e-09, -1.8126974, 2.0567384, 0.6416102, -1.0335817, -3.586697, 6.6009216)
+
+[node name="retez6" parent="retez3" instance=ExtResource("5_jka67")]
+transform = Transform3D(-0.0050413995, 0.008080918, 0.3598959, 0.36898193, 0.60815275, -1.288507e-08, -1.4287325, 2.2901337, -0.013989993, -0.918663, -4.246368, 3.648468)
+
+[node name="retez7" parent="retez3" instance=ExtResource("5_jka67")]
+transform = Transform3D(0.45683527, -0.5183384, 0.23109399, 0.7704178, 0.3030792, -0.091629714, -0.24836496, 3.2068307, 0.5377945, -3.225965, -4.658023, 6.6009216)
+
+[node name="retez8" parent="retez3" instance=ExtResource("5_jka67")]
+transform = Transform3D(0.49720195, 0.61864865, 0.1953666, 0.96454436, -0.0692962, -0.101302914, -0.7728801, 3.1232579, -0.45909658, -0.26879025, -4.8753304, 7.8286743)
+
+[node name="retez9" parent="retez3" instance=ExtResource("5_jka67")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -16.557049, 0, -44.861847)
+
+[node name="retez10" parent="retez3" instance=ExtResource("5_jka67")]
+transform = Transform3D(0.6115966, 0, 0.46669912, 0, 1, 0, -4.055874, 0, 0.7752929, -16.512926, -2.3157845, -44.861847)
+
+[node name="retez11" parent="retez3" instance=ExtResource("5_jka67")]
+transform = Transform3D(0.7068846, -0.81381184, 0, 0.61477864, 0.7068846, 0, 0, 0, 0.9999999, -0.19970798, -2.3061843, -61.91913)
+
+[node name="Node3D5" parent="." instance=ExtResource("9_4arys")]
+transform = Transform3D(2.1756203, 3.23551, -0.04278425, -0.57259643, 1.3433526, -0.040746633, -0.099412136, 0.53498566, 0.66124326, 7.251104, 2.7125587, -90.95737)
+
+[node name="Node3D6" parent="." instance=ExtResource("9_4arys")]
+transform = Transform3D(0.40555304, -0.9123929, 0.054893535, 1.1966307, 2.7157059, -0.06629448, -0.055832077, 0.4374925, 0.9632923, 7.251104, 4.600446, -91.07163)
+
+[node name="Untitledtube" parent="." instance=ExtResource("10_6iypd")]
+transform = Transform3D(1, 0, 0, 0, -0.9878136, 0.15564153, 0, -0.15564153, -0.9878136, 5.22494, 2.800559, -71.10055)
+
+[node name="Untitledtube2" parent="Untitledtube" instance=ExtResource("10_6iypd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.742725, 5.455391, 29.206276)
+
+[node name="Untitledtube3" parent="Untitledtube/Untitledtube2" instance=ExtResource("10_6iypd")]
+transform = Transform3D(1, 0, 0, 0, -0.7902298, -0.6128105, 0, 0.6128105, -0.7902298, 0, -1.9866085, -2.2162552)
+
+[node name="Untitledtube4" parent="Untitledtube/Untitledtube2" instance=ExtResource("10_6iypd")]
+transform = Transform3D(1, 0, 0, 0, 0.84975463, 0.5271783, 0, -0.5271783, 0.84975463, 0, -5.477112, -0.005996704)
+
+[node name="Untitledtube5" parent="Untitledtube/Untitledtube2" instance=ExtResource("10_6iypd")]
+transform = Transform3D(0.013883836, -0.056573555, 0.99830186, 0.9757121, 0.2190536, -0.0011559557, -0.21861623, 0.97407126, 0.058240816, 7.787161, -11.038515, -37.78726)
+
+[node name="Node3D7" parent="." instance=ExtResource("9_4arys")]
+transform = Transform3D(0.74836236, -0.40775046, 0.0233848, 1.2236043, 3.9846554, -0.04609868, -0.06338071, 0.61167043, 0.578513, 6.5981393, 3.7325954, -90.95737)
+
+[node name="Node3D8" parent="." instance=ExtResource("11_tereu")]
+transform = Transform3D(-0.27930766, -1.5061955, 0.031746, -0.06179556, 0.038997862, 1.8198056, -1.4804896, 0.28252983, -0.08194777, 3.525528, 6.050423, -73.11042)
+
+[node name="kameny17" parent="." instance=ExtResource("12_cdqbm")]
+transform = Transform3D(0.04607629, 0.07624649, -0.9524188, 0.31992325, -0.6677096, -0.08390643, -0.9463224, -0.22202012, -0.07473945, 13.783319, -0.8860649, -80.60949)
+
+[node name="kameny22" parent="kameny17" instance=ExtResource("12_cdqbm")]
+transform = Transform3D(0.9999997, -1.4901161e-08, 0, -1.1920929e-07, 0.99999976, 1.4901161e-08, 7.450581e-09, -1.1175871e-08, 0.99999994, 10.087143, 1.8324127, 29.654274)
+
+[node name="tentacles" parent="." instance=ExtResource("13_imku0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.662675, -2.412416, -100.10229)
+
+[node name="Mango2" parent="." instance=ExtResource("7_wc5p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.476717, 1.2747275, -55.874405)
+
+[node name="Mango3" parent="." instance=ExtResource("7_wc5p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.662943, 1.203485, -103.94572)
+
+[node name="Mango4" parent="." instance=ExtResource("7_wc5p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.337082, 1.2747275, -99.85685)
+
+[node name="Mango5" parent="." instance=ExtResource("7_wc5p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.058743, 1.2747275, -83.75143)
+
+[node name="Mango6" parent="." instance=ExtResource("7_wc5p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.029615, 2.7704587, -66.48384)
+
+[node name="Mango7" parent="." instance=ExtResource("7_wc5p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.134039, 1.2747275, -115.763435)
+
+[node name="0tIS0ptional" parent="." instance=ExtResource("14_wlxy5")]
+transform = Transform3D(1, 0, 0, 0, 0.9971244, -0.27900794, 0, 0.28971025, 0.9602888, 0.2688141, 1.7884185, -69.11046)
+
+[node name="Node3D2" parent="." instance=ExtResource("15_3v7ru")]
+transform = Transform3D(0.53148806, 0, 0.01494878, 0, 0.57517284, 0, -0.007959588, 0, 0.9981795, 2.805863, 3.0654688, -67.90789)
+
+[node name="HRNICEKjc" parent="." instance=ExtResource("16_tcnuu")]
+transform = Transform3D(-0.18551338, -0.014636001, 0.13268287, 0.00032462526, 0.29844567, 0.024539033, -0.11339136, 0.024799509, -0.21700497, 15.187854, 0.60458434, -54.38881)

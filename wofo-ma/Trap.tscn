@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://clwfrne3ejyhw"]
+
+[ext_resource type="PackedScene" uid="uid://bn18qtydhb3iw" path="res://addons/fpc/reticles/tentacles.blend" id="1_r7j2q"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="tentacles" parent="." instance=ExtResource("1_r7j2q")]
+transform = Transform3D(0.33076254, 0, 0, 0, 0.4311983, 0, 0, 0, 0.421983, 0.25708628, 0.1540997, -1.9527848)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.5647059, 0, 1)
+light_energy = 0.855
+light_specular = 0.898
+omni_range = 0.95
+omni_attenuation = -1.725

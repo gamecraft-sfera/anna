@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://dktejgx6f2cwe"]
+
+[ext_resource type="Texture2D" uid="uid://c0c38xmnpjqya" path="res://addons/fpc/reticles/FLESHHHHHH.jpg" id="1_8yj0t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rxq3q"]
+albedo_texture = ExtResource("1_8yj0t")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qk5y3"]
+albedo_texture = ExtResource("1_8yj0t")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5244615, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_rxq3q")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGSphere3D"]
+transform = Transform3D(0.371241, 0, 0, 0, 0.5791787, 0, 0, 0, 0.6308429, 0.5186962, 0, 0)
+radius = 0.5458446
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="CSGSphere3D"]
+transform = Transform3D(0.41321883, 0, 0, 0, 1.3041674, 0, 0, 0, 0.630843, 0.31578597, 0, -0.3373766)
+radius = 0.36486155
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="CSGSphere3D"]
+transform = Transform3D(-0.13296077, 0.16912997, 0, -0.94614434, -0.08640908, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="CSGTorus3D2" type="CSGTorus3D" parent="CSGSphere3D"]
+transform = Transform3D(-0.092893116, 0.23314072, -0.2641308, -0.80118895, -0.14436916, 0, -0.06361953, 0.15967064, 0.38566667, 0.24582857, 0, 0)
+material_override = SubResource("StandardMaterial3D_qk5y3")
+inner_radius = 0.1436338

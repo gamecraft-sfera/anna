@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://g4s1jga42ddx"]
+
+[ext_resource type="Texture2D" uid="uid://ceskb3qpflnpr" path="res://addons/fpc/reticles/LabSpace.jpg" id="1_t6neq"]
+[ext_resource type="PackedScene" uid="uid://biy7mg3b1ubd5" path="res://addons/fpc/reticles/pripinacek.blend" id="2_t6neq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p30t3"]
+albedo_texture = ExtResource("1_t6neq")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.001643751, -0.9936041, 0.1129082, 0.00021681677, 0.11290802, 0.9936054, -0.9999986, 0.0016577097, 2.9839113e-05, 0.29250526, 1.9429082, -1.2636354)
+material_override = SubResource("StandardMaterial3D_p30t3")
+flip_faces = true
+size = Vector3(0.012207031, 4.230049, 5.199538)
+
+[node name="pripinacek" parent="." instance=ExtResource("2_t6neq")]
+transform = Transform3D(0.99142665, 0.13046177, -0.0072779567, -0.13066462, 0.98988754, -0.055221993, 0, 0.055699524, 0.9984476, -0.02183558, 0.012261033, -0.29421806)

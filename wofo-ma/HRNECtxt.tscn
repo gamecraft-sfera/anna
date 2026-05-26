@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3 uid="uid://d241u0ve3k84h"]
+
+[ext_resource type="PackedScene" uid="uid://dmgwai4i8cupr" path="res://addons/fpc/reticles/HRNICEKjc.blend" id="1_k2kxg"]
+[ext_resource type="Texture2D" uid="uid://caup58voscp00" path="res://addons/fpc/reticles/Iaintokay.jpg" id="2_egr3q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f26m0"]
+albedo_texture = ExtResource("2_egr3q")
+
+[node name="HRNICEKjc" instance=ExtResource("1_k2kxg")]
+
+[node name="Torus" parent="." index="0"]
+material_override = SubResource("StandardMaterial3D_f26m0")
